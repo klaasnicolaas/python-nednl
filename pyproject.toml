@@ -23,7 +23,6 @@ classifiers = [
 dependencies = [
   "aiohttp>=3.0.0",
   "mashumaro>=3.12,<4.0.0",
-  "orjson>=3.9.15,<4.0.0",
   "yarl>=1.6.0",
 ]
 
@@ -91,7 +90,7 @@ fixture-parentheses = false
 known-first-party = ["nednl"]
 
 [tool.ruff.lint.flake8-type-checking]
-runtime-evaluated-base-classes = ["mashumaro.mixins.orjson.DataClassORJSONMixin"]
+runtime-evaluated-base-classes = ["mashumaro.mixins.json.DataClassJSONMixin"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 25

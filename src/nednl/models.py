@@ -8,7 +8,7 @@ from datetime import datetime
 from mashumaro import field_options
 from mashumaro.config import BaseConfig
 from mashumaro.mixins.dict import DataClassDictMixin
-from mashumaro.mixins.orjson import DataClassORJSONMixin
+from mashumaro.mixins.json import DataClassJSONMixin
 
 
 @dataclass
@@ -22,7 +22,7 @@ class NedDataMixin(DataClassDictMixin):
 
 
 @dataclass
-class BaseResponse[ResultDataT](NedDataMixin, DataClassORJSONMixin):
+class BaseResponse[ResultDataT](NedDataMixin, DataClassJSONMixin):
     """Base object representing the API response."""
 
     data: ResultDataT = field(metadata=field_options(alias="hydra:member"))
@@ -30,7 +30,7 @@ class BaseResponse[ResultDataT](NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Activity(NedDataMixin, DataClassORJSONMixin):
+class Activity(NedDataMixin, DataClassJSONMixin):
     """Object representing an activity from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -38,7 +38,7 @@ class Activity(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Classification(NedDataMixin, DataClassORJSONMixin):
+class Classification(NedDataMixin, DataClassJSONMixin):
     """Object representing an classification from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -46,7 +46,7 @@ class Classification(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Granularity(NedDataMixin, DataClassORJSONMixin):
+class Granularity(NedDataMixin, DataClassJSONMixin):
     """Object representing an granularity from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -54,7 +54,7 @@ class Granularity(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class GranularityTimezone(NedDataMixin, DataClassORJSONMixin):
+class GranularityTimezone(NedDataMixin, DataClassJSONMixin):
     """Object representing an granularity timezone from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -62,7 +62,7 @@ class GranularityTimezone(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Point(NedDataMixin, DataClassORJSONMixin):
+class Point(NedDataMixin, DataClassJSONMixin):
     """Object representing an area from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -71,7 +71,7 @@ class Point(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Type(NedDataMixin, DataClassORJSONMixin):
+class Type(NedDataMixin, DataClassJSONMixin):
     """Object representing an type from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
@@ -80,7 +80,7 @@ class Type(NedDataMixin, DataClassORJSONMixin):
 
 
 @dataclass(slots=True)
-class Utilization(NedDataMixin, DataClassORJSONMixin):
+class Utilization(NedDataMixin, DataClassJSONMixin):
     """Object representing an utilization from National Energy Dashboard NL."""
 
     id: int  # noqa: A003, RUF100
