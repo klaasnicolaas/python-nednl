@@ -22,7 +22,7 @@ classifiers = [
 
 dependencies = [
   "aiohttp>=3.10.5",
-  "mashumaro>=3.12,<4.0.0",
+  "mashumaro>=3.14,<4.0.0",
   "yarl>=1.9.3",
 ]
 
